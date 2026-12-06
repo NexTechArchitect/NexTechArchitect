@@ -1,103 +1,59 @@
-<div align="center">
- 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:1e3a5f&height=120&section=header&text=&animation=fadeIn" width="100%"/>
+# Amit Kumar
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=26&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=Smart+Contract+Engineer;DeFi+Protocol+Architect;Security-First+Builder" alt="Typing SVG" />
+**Smart Contract Engineer | DeFi & RWA Protocol Architecture**  
+India (IST) · Open to Remote
 
-<br/>
-     
-[![Portfolio](https://img.shields.io/badge/Portfolio-0f172a?style=for-the-badge&logo=vercel&logoColor=38BDF8)](https://nex-tech-architect-portfolio.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0f172a?style=for-the-badge&logo=linkedin&logoColor=38BDF8)](https://linkedin.com/in/nextech-amit)
-[![Email](https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=38BDF8)](mailto:nextech.amit@gmail.com)
-
-<br/>
-
-</div>
+[Portfolio](https://nex-tech-architect-portfolio.vercel.app/) · [LinkedIn](https://linkedin.com/in/nextech-amit) · [nextech.amit@gmail.com](mailto:nextech.amit@gmail.com)
 
 ---
 
-Smart contract engineer based in India, open to remote work.
+I design, test, and ship full-stack DeFi and RWA protocols end to end: threat model, Solidity/Yul architecture, stateful Foundry invariant suites, EVM Mainnet deployment, and the Next.js/Wagmi interface on top.
 
-I build the whole thing: security design, Solidity contracts, tests, mainnet deployment, and the frontend on top. Six protocols live on Base Mainnet right now. Zero critical or high severity findings across all of them.
+Six multi-contract protocols shipped to EVM Mainnet with zero critical or high-severity Slither findings, and 20% to 35% gas reductions via packed storage layouts and inline Yul assembly.
 
-The work I find most interesting is the security layer. Not bolt-on guards, not patching after an incident. Designing the system so certain attacks are structurally impossible. If someone can drain the vault by borrowing tokens for one block, that is a governance design problem, not a missing require statement.
-
----
-
-## What I work with
-
-```solidity
-// Writing contracts in
-Solidity 0.8.24, Yul, EVM Assembly, TypeScript, JavaScript
-
-// Testing and auditing with
-Foundry (unit, fuzz, stateful invariant tests), Slither, Echidna
-
-// Token standards I have shipped
-ERC-20, ERC-721, ERC-1155, ERC-4626 (vaults), ERC-3643 (compliance tokens),
-ERC-4337 (account abstraction), ERC-5484 (soulbound), EIP-712, UUPS proxies
-
-// Protocols and infrastructure
-Chainlink price feeds, automation, CCIP, VRF — Aave V3 — OpenZeppelin
-
-// Frontend stack
-Next.js 14/15, Wagmi v2, Viem, RainbowKit, TanStack Query v5, Tailwind CSS 
-```
-
-Deployed on Base Mainnet, Ethereum Sepolia, and Polkadot Hub.
+My focus is the security-critical layer. Instead of bolting on runtime guards after an incident, I structure state transitions, accounting invariants, and token transfer hooks so entire attack classes cannot execute.
 
 ---
 
-## What I have built
+## Production Protocols
 
-**Compliance token system for real-world assets**
-Institutions need to issue regulated assets like treasury bills or bonds as tokens, but those tokens cannot legally land in the wrong wallet. KYC checks, sanction lists, investor accreditation tiers, and country restrictions all run inside the token transfer itself. There is no approval server to bypass or shut down. The rule is the contract. [[Live](https://nexus-rwa-protocol.vercel.app/)] [[Code](https://github.com/NexTechArchitect/Nexus-RWA-Protocol)]
-
-**Decentralized keeper network**
-Any smart contract that needs time-sensitive work done (liquidations, yield compounding, reward epochs) can register as a job. A network of operators bonds ETH to participate and earns fees for executing jobs correctly. Bad execution gets slashed automatically. Three slashes and the operator is permanently banned, no admin required. [[Live](https://on-chain-automation-protocol.vercel.app/)] [[Code](https://github.com/NexTechArchitect/OnChain-Automation-Protocol)]
-
-**DeFi insurance protocol**
-Users deposit USDC to underwrite coverage. While that capital sits idle waiting for claims, it earns yield through Aave V3. Claims go through a 7-day voting window where token holders decide the outcome. The voting system cannot be gamed by borrowing tokens for a single block because votes are counted from the previous block. Each policy is an NFT with artwork generated entirely on-chain, no external servers. [[Live](https://sentinel-insurance-protocol.vercel.app/)] [[Code](https://github.com/NexTechArchitect/Sentinel-Insurance-Protocol)]
-
-**Perpetuals exchange with 50x leverage**
-Fully on-chain: pricing, execution, liquidations, settlement. Traders pay zero gas because a custom paymaster sponsors all transactions. Cross-chain margin works through Chainlink CCIP with per-trader nonce tracking to prevent replay attacks. Vault solvency is enforced as a mathematical invariant, not a runtime check. [[Live](https://nexus-protocol-os.vercel.app/)] [[Code](https://github.com/NexTechArchitect/Nexus-Protocol)]
-
-**Attack-resistant DAO**
-Every proposal sits in a 48-hour timelock before execution. If a hostile proposal passes, minority members can exit and withdraw their proportional share of the treasury before the new rule takes effect. Flash-loan governance attacks are closed by design: borrowed tokens carry zero voting weight. Idle treasury routes into Aave V3 automatically. [[Live](https://sentinel-dao-brown.vercel.app/)] [[Code](https://github.com/NexTechArchitect/Web3-FullStack-Sentinal-DAO)]
-
-**Perpetuals engine on Polkadot**
-Same architecture as the Ethereum version, ported and deployed on Polkadot Hub for the Polkadot Solidity Hackathon 2026. [[Live](https://nexus-protocol-v2.vercel.app/)] [[Code](https://github.com/NexTechArchitect/nexus-protocol-v2)]
+| Protocol | Core Architecture & Security Guarantees | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **Nexus RWA Protocol** | Six-contract institutional RWA system enforcing KYC expiry, hardcoded OFAC sanctions, accreditation tiers, and per-asset supply caps inside the ERC-20 `_update()` hook. Includes a 15% 24h NAV drawdown circuit breaker with manual guardian reset and constant-gas Merkle yield distribution. | Solidity 0.8.24, ERC-3643 (RWA), Chainlink Automation & Price Feeds | [Live](https://nexus-rwa-protocol.vercel.app/) · [Code](https://github.com/NexTechArchitect/Nexus-RWA-Protocol) |
+| **On-Chain Automation Protocol** | Permissionless keeper network where ETH-bonded operators compete to execute registered jobs. Faulty runs trigger automatic slashing, with autonomous permanent jailing after 3 slashes. Fault-isolated `try/catch` router and `O(1)` swap-and-pop active job queue. | Solidity 0.8.24, Pull-Payment Escrow, ETH Slashing | [Live](https://on-chain-automation-protocol.vercel.app/) · [Code](https://github.com/NexTechArchitect/OnChain-Automation-Protocol) |
+| **Sentinel Insurance Protocol** | ERC-4626 underwriting vault routing idle USDC into Aave V3 for continuous LP yield. Claims settle through a 7-day governance window using prior-block snapshot voting to eliminate flash-loan capture. Policies mint as live on-chain SVG NFTs directly from storage. | Solidity 0.8.24, ERC-4626, Aave V3, On-Chain SVG | [Live](https://sentinel-insurance-protocol.vercel.app/) · [Code](https://github.com/NexTechArchitect/Sentinel-Insurance-Protocol) |
+| **Nexus Perpetuals DEX** | Fully on-chain 50x leverage perpetuals engine covering pricing, execution, liquidations, and settlement. Custom ERC-4337 paymaster sponsors trader gas; Chainlink CCIP handles cross-chain margin with per-trader nonces. Vault solvency is proven via stateful fuzz invariants. | Solidity 0.8.24, ERC-4337 (AA), Chainlink CCIP, Foundry Fuzz | [Live](https://nexus-protocol-os.vercel.app/) · [Code](https://github.com/NexTechArchitect/Nexus-Protocol) |
+| **Sentinel DAO** | Attack-resistant modular governance with a 48-hour TimelockController, minority RageQuit treasury exits, prior-block snapshot voting (zero weight for flash-borrowed tokens), and automated Aave V3 idle treasury yield. | Solidity 0.8.24, OpenZeppelin Governor, Aave V3, ERC-4337 | [Live](https://sentinel-dao-brown.vercel.app/) · [Code](https://github.com/NexTechArchitect/Web3-FullStack-Sentinal-DAO) |
+| **Nexus Perpetuals v2 (Polkadot)** | Full perpetuals execution and vault solvency engine ported and deployed on Polkadot Hub for the Polkadot Solidity Hackathon 2026. | Solidity 0.8.24, Polkadot Hub, EVM | [Live](https://nexus-protocol-v2.vercel.app/) · [Code](https://github.com/NexTechArchitect/nexus-protocol-v2) |
 
 ---
 
-## A few things I think about when designing systems
+## Technical Stack
 
-**Attacks should be structurally impossible, not just guarded against.**
-Sentinel DAO reads voting weight from the previous block. A flash loan that borrows and returns tokens in one transaction contributes zero votes. The attack vector does not exist, not because there is a check, but because the timing makes it meaningless.
-
-**The compliance layer belongs inside the token, not outside it.**
-An off-chain approval gate can be bypassed, shut down, or replaced. KYC, sanctions, and jurisdiction rules running inside `_update()` cannot. A non-compliant transfer simply cannot happen.
-
-**Vault accounting should be an invariant, not an assumption.**
-The perpetuals vault runs a Foundry stateful fuzz suite that throws hundreds of randomized deposit, trade, and liquidation sequences at the accounting logic before anything ships. If the numbers ever stop adding up, the test fails and the code does not go out.
-
-**Automation that fails silently is worse than no automation.**
-The RWA oracle trips a circuit breaker if NAV drops more than 15% in 24 hours and requires a human to reset it. Automated systems should not quietly resume after a crash.
+| Layer | Technologies & Standards |
+| :--- | :--- |
+| **Languages** | Solidity 0.8.24, Yul, EVM Assembly, TypeScript, JavaScript |
+| **Standards Shipped** | ERC-20, ERC-721, ERC-1155, ERC-4626 (Vaults), **ERC-3643 (RWA)**, ERC-4337 (Account Abstraction), ERC-5484 (Soulbound), EIP-712, ERC-1967 (UUPS Proxies) |
+| **Security & Verification** | Threat Modeling, Foundry (Unit, Fuzz, Stateful Invariant Testing), Slither, Echidna, CEI Pattern, ReentrancyGuard, SafeERC20 |
+| **Protocols & Infra** | Chainlink (Price Feeds, Automation, CCIP, VRF), Aave V3, OpenZeppelin v5, EVM Mainnet, Ethereum Sepolia, Polkadot Hub, Anvil, IPFS |
+| **Frontend & Indexing** | Next.js 14/15, React, Wagmi v2, Viem, RainbowKit, TanStack Query v5, Tailwind CSS |
 
 ---
 
-## Open to
+## Engineering Principles
 
-Remote protocol engineering, smart contract security review, or Web3 infrastructure roles.
+**1. Close attack vectors structurally, not with patches.**  
+Sentinel DAO and Sentinel Insurance read voting weight from prior-block snapshots. A flash loan borrowed and repaid in a single transaction carries zero voting power by construction.
 
-<div align="center">
+**2. Enforce compliance inside the token transfer hook.**  
+Off-chain approval gates can be bypassed or taken offline. Running KYC expiry, OFAC sanctions, and supply-cap rules directly inside ERC-20 `_update()` makes non-compliant transfers impossible at the EVM level.
 
-<br/>
+**3. Treat vault solvency as a fuzz-proven invariant.**  
+Every core accounting engine runs stateful Foundry invariant suites throwing randomized deposit, trade, yield, and liquidation sequences at storage state before deployment. If accounting drifts by a single wei, the suite fails.
 
-[Portfolio](https://nex-tech-architect-portfolio.vercel.app/) &nbsp;&nbsp; [LinkedIn](https://linkedin.com/in/nextech-amit) &nbsp;&nbsp; [nextech.amit@gmail.com](mailto:nextech.amit@gmail.com)
+**4. Never let automation fail silently.**  
+Nexus RWA's NAV oracle trips an autonomous circuit breaker on any 15% drawdown within 24 hours and requires a manual guardian reset so automated jobs cannot resume blindly during a market crash.
 
-<br/>
+---
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a5f,100:0f172a&height=80&section=footer" width="100%"/>
-
-</div>
+**Available for:** Remote Smart Contract Engineer, DeFi/RWA Protocol Architect, and Smart Contract Security roles.
