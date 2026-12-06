@@ -41,7 +41,7 @@ ERC-4337 (account abstraction), ERC-5484 (soulbound), EIP-712, UUPS proxies
 Chainlink price feeds, automation, CCIP, VRF — Aave V3 — OpenZeppelin
 
 // Frontend stack
-Next.js 14/15, Wagmi v2, Viem, RainbowKit, TanStack Query v5, Tailwind CSS
+Next.js 14/15, Wagmi v2, Viem, RainbowKit, TanStack Query v5, Tailwind CSS 
 ```
 
 Deployed on Base Mainnet, Ethereum Sepolia, and Polkadot Hub.
