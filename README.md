@@ -2,7 +2,7 @@
 
 # Amit Kumar
 
-**Smart Contract Engineer · DeFi & RWA Protocols**
+**Smart Contract Engineer · DeFi & RWA Protocols**  
 
 India (IST) · Open to Remote
 
