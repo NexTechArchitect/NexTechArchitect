@@ -66,7 +66,7 @@ The same perpetuals execution and solvency engine ported and deployed on Polkado
 - **Fail safely, never silently:** If asset values drop more than 15% in 24 hours, the price oracle pauses automatically until a human guardian reviews and resets it.
 
 ---
-
+   
 <div align="center">
 
 Open to remote **Smart Contract Engineer**, **Protocol Architect**, and **Web3 Security** roles.  
