@@ -4,7 +4,7 @@
 
 **Smart Contract Engineer · DeFi & RWA Protocols**  
 
-India (IST) · Open to Remote
+India (IST) · Open to Remote  
 
 [Portfolio](https://nex-tech-architect-portfolio.vercel.app/) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/nextech-amit) &nbsp;·&nbsp; [nextech.amit@gmail.com](mailto:nextech.amit@gmail.com)
   
