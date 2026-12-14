@@ -12,7 +12,7 @@ India (IST) · Open to Remote
 
 ---
 
-I build and ship end-to-end DeFi and RWA protocols on **EVM Mainnet**, covering security design, smart contracts, automated testing, deployment, and the web interface on top.
+I build and ship end-to-end DeFi and RWA protocols on **EVM Network**, covering security design, smart contracts, automated testing, deployment, and the web interface on top.
 
 Most crypto exploits happen when security is added at the end. My focus is designing contracts so common attacks cannot happen in the first place, whether that means enforcing compliance rules directly inside a token or making flash-loan governance attacks impossible by timing.
 
